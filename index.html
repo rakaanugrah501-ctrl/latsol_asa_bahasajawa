@@ -1,0 +1,428 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kuis Bahasa Jawa Kelas 9</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap">
+<style>
+/* Layout: satu kolom terpusat, kartu soal dengan panel daftar soal yang bisa dibuka-tutup. Warna terinspirasi batik sogan & indigo. */
+:root{
+  --bg:#f3f4f8; --surface:#ffffff; --fg:#1d2240; --muted:#5d6385; --line:#d9dcea;
+  --indigo:#2c3a78; --indigo-soft:#e6e9f6; --soga:#8a5a2b; --soga-soft:#f5ece2;
+  --green:#1f8a4c; --green-soft:#e2f4e9; --red:#c0392b; --red-soft:#fbe7e4; --amber:#c97a06; --amber-soft:#fdf0d9;
+  --f-display:"Fraunces",Georgia,serif; --f-body:"Plus Jakarta Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12142a; --surface:#1c1f3b; --fg:#e8eaf7; --muted:#a3a8c9; --line:#2f3460;
+  --indigo:#93a4f0; --indigo-soft:#262c55; --soga:#e0a868; --soga-soft:#33281f;
+  --green:#4cc47f; --green-soft:#173826; --red:#f07d6f; --red-soft:#3d1f1c; --amber:#f2b34a; --amber-soft:#3a2d12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12142a; --surface:#1c1f3b; --fg:#e8eaf7; --muted:#a3a8c9; --line:#2f3460;
+  --indigo:#93a4f0; --indigo-soft:#262c55; --soga:#e0a868; --soga-soft:#33281f;
+  --green:#4cc47f; --green-soft:#173826; --red:#f07d6f; --red-soft:#3d1f1c; --amber:#f2b34a; --amber-soft:#3a2d12; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px}
+.wrap{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.2}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:700;color:var(--soga)}
+button{font-family:inherit;font-size:15px;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:10px 16px;font-weight:600}
+button:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn-green{background:#1f8a4c;color:#fff;border-color:#1f8a4c}
+.btn-primary{background:var(--indigo);color:var(--surface);border-color:var(--indigo)}
+/* start */
+.start h1{font-size:clamp(28px,5vw,40px);margin:6px 0 4px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chip{background:var(--indigo-soft);color:var(--indigo);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.mat{display:grid;gap:12px}
+.mat section{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.mat h3{margin:0 0 6px;font-size:16px;color:var(--indigo)}
+.mat ul{margin:0;padding-left:20px;color:var(--muted);font-size:14.5px}
+.howto{font-size:14px;color:var(--muted);background:var(--soga-soft);border-radius:10px;padding:12px 14px;margin-top:16px}
+.start-btn{display:block;width:100%;margin-top:20px;font-size:18px;padding:14px;letter-spacing:.04em}
+/* quiz */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.progress{font-weight:700;font-variant-numeric:tabular-nums}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.linkbtn{background:none;border:none;padding:4px 2px;color:var(--indigo);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:14px}
+@media (max-width:560px){.grid{grid-template-columns:repeat(5,1fr)}}
+.cell{padding:6px 0;font-size:13px;font-variant-numeric:tabular-nums;display:flex;flex-direction:column;align-items:center;line-height:1.2;border-radius:8px}
+.cell small{font-size:11px;font-weight:700;min-height:13px}
+.cell.ans{background:var(--indigo-soft);border-color:var(--indigo);color:var(--indigo)}
+.cell.ragu{background:var(--amber-soft);border-color:var(--amber);color:var(--amber)}
+.cell.ok{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.cell.no{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.cell.cur{outline:2px solid var(--fg);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--soga);background:var(--soga-soft);padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.passage{background:var(--indigo-soft);border-radius:10px;padding:14px 16px;margin-bottom:14px;font-size:15px;white-space:pre-line;max-height:340px;overflow:auto}
+.passage b{color:var(--indigo)}
+.stem{font-size:17px;font-weight:500;margin-bottom:14px}
+.stem table{border-collapse:collapse;margin:10px 0;font-size:14.5px;font-variant-numeric:tabular-nums}
+.stem th,.stem td{border:1px solid var(--line);padding:5px 10px;text-align:center}
+.stem th{background:var(--indigo-soft)}
+.tbl{overflow-x:auto}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;font-weight:500;padding:12px 14px;width:100%}
+.opt .L{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-weight:700;border:1px solid var(--line)}
+.opt.sel{border-color:var(--indigo);background:var(--indigo-soft)}
+.opt.sel .L{background:var(--indigo);color:var(--surface);border-color:var(--indigo)}
+.opt.right{border-color:var(--green);background:var(--green-soft)}
+.opt.right .L{background:var(--green);color:#fff;border-color:var(--green)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.opt.wrong .L{background:var(--red);color:#fff;border-color:var(--red)}
+.opt:disabled{opacity:1;cursor:default}
+.ragu-row{display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:600;color:var(--amber)}
+.ragu-row input{width:18px;height:18px;accent-color:var(--amber)}
+.fb{margin-top:16px;border-radius:12px;padding:14px 16px;border:1px solid}
+.fb.ok{background:var(--green-soft);border-color:var(--green)}
+.fb.no{background:var(--red-soft);border-color:var(--red)}
+.fb h4{margin:0 0 6px;font-size:16px}
+.fb.ok h4{color:var(--green)} .fb.no h4{color:var(--red)}
+.fb p{margin:0;font-size:15px}
+.nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:18px}
+.nav .mid{display:flex;gap:10px;flex-wrap:wrap}
+@media (max-width:520px){.nav button{flex:1 1 40%}.nav .mid{flex:1 1 100%;order:-1}.nav .mid button{flex:1}}
+/* result */
+.score{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0}
+.score div{flex:1 1 120px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.score b{display:block;font-size:28px;font-family:var(--f-display);font-variant-numeric:tabular-nums}
+.score span{font-size:13px;color:var(--muted)}
+.rec{display:grid;gap:10px;margin-top:8px}
+.rec .row{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14.5px}
+.rec .track{grid-column:1/-1;height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.rec .track i{display:block;height:100%;background:var(--indigo)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.filters button{padding:6px 14px;font-size:14px}
+.filters button.on{background:var(--indigo);color:var(--surface);border-color:var(--indigo)}
+#result{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+#result h3{font-size:20px}
+.evl{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ev{width:100%;max-width:100%;min-width:0;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:16px;font-size:17px;line-height:1.65}
+.ev .hd{display:flex;flex-direction:column;gap:2px;font-size:15px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.ev .st{color:var(--c);font-size:16px}
+.ev .qs{font-weight:500;margin-bottom:10px}
+.ev .tbl{overflow:visible}
+.ev .qs table{border-collapse:collapse;margin:8px 0;font-size:15px;width:100%;table-layout:fixed}
+.ev .qs th,.ev .qs td{border:1px solid var(--line);padding:4px 3px;text-align:center;word-break:break-word}
+.ev .an{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.ev .an span{display:block}
+.ev .ex{display:block;background:var(--bg);border-radius:8px;padding:12px 14px}
+#saranBox{font-size:16.5px;line-height:1.7}
+.ev .ev-ps{font-size:16px;line-height:1.65;max-height:none;overflow:visible;margin-bottom:12px}
+.rec .row{font-size:16.5px}
+.rec .row>*{min-width:0}
+.filters button{font-size:15.5px}
+@media (max-width:520px){#result.card{padding:18px 14px}.ev{padding:14px 12px;font-size:16.5px}.ev .qs table{font-size:13px}.rec .row{grid-template-columns:1fr}}
+.confirm{margin-top:14px;padding:14px;border-radius:10px;background:var(--amber-soft);border:1px solid var(--amber);font-size:15px}
+.confirm .acts{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.finish-row{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.finish-row button{width:100%}
+.evalbox{background:var(--soga-soft);border-radius:10px;padding:12px 14px;font-size:15px;margin-top:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.flt{padding:6px 12px;font-size:14px}
+.flt.on{background:var(--indigo);color:var(--surface);border-color:var(--indigo)}
+.evlist{display:grid;gap:12px}
+.ev{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:12px 14px;font-size:15px}
+.ev .hd{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:4px}
+.ev .st{font-weight:700;color:var(--c)}
+.ev .qq{margin:4px 0 8px}
+.ev .qq table{border-collapse:collapse;font-size:13.5px;margin:6px 0}
+.ev .qq th,.ev .qq td{border:1px solid var(--line);padding:3px 8px}
+.ev .an{display:grid;gap:2px;margin-bottom:6px}
+.ev .ex{background:var(--bg);border-radius:8px;padding:8px 10px;font-size:14.5px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <!-- HALAMAN AWAL -->
+  <div id="start" class="card start">
+    <div class="eyebrow">Latihan ASAS · Tahun Ajaran 2026/2027</div>
+    <h1>Kuis Bahasa Jawa Kelas IX</h1>
+    <p style="margin:0;color:var(--muted)">Latihan soal Asesmen Sumatif Akhir Semester (ASAS) mata pelajaran <b>Bahasa Jawa</b>, disusun sesuai kisi-kisi SMP Negeri 2 Pabelan.</p>
+    <div class="meta"><span class="chip">50 soal pilihan ganda</span><span class="chip">Tanpa batas waktu</span><span class="chip">Pembahasan tiap soal</span></div>
+    <h2 style="font-size:20px;margin-bottom:10px">Materi yang diujikan di tes akhir semester</h2>
+    <div class="mat">
+      <section><h3>1. Sesorah (Pidato) — soal 1–17</h3>
+        <ul><li>Ancas lan gagasan pokok sesorah</li><li>Struktur sesorah (pambuka, isi, panutup) lan fungsi paragraf</li><li>Unggah-ungguh basa (ngoko – krama alus)</li><li>Data ing sesorah (numerasi), fakta lan opini, argumentasi</li><li>Nyusun, nyajikake, lan menilai sesorah</li></ul></section>
+      <section><h3>2. Ramayana "Sang Kumbakarna" — soal 18–34</h3>
+        <ul><li>Gagasan pokok, alur lan sebab-akibat, makna tembung</li><li>Watak paraga (Kumbakarna, Wibisana, Rahwana) lan isi wicara</li><li>Unsur intrinsik: tema, latar, alur, amanat</li><li>Nilai karakter lan kaitane karo urip saben dina</li><li>Budaya Ramayana ing Indonesia (relief candi, pagelaran wayang) lan data ing crita</li></ul></section>
+      <section><h3>3. Geguritan — soal 35–50</h3>
+        <ul><li>Tema, isi, lan amanat geguritan</li><li>Tembung entar (kiasan), diksi, tembung rangkep</li><li>Struktur geguritan (pada lan larik)</li><li>Nulis geguritan lan maca geguritan (lafal, intonasi, ekspresi)</li><li>Data survei lan penilaian lomba maca geguritan</li></ul></section>
+    </div>
+    <div class="howto"><b>Cara mengerjakan:</b> pilih jawaban, centang <b>Ragu-ragu</b> bila belum yakin, lalu tekan <b>Cek Jawaban</b> saat sudah yakin. Benar/salah dan pembahasan langsung muncul di soal itu. Tombol <b>Selesai</b> ada di bawah setiap soal; setelah selesai muncul nilai, evaluasi, dan pembahasan semua soal. Klik tulisan <b>Daftar Soal</b> untuk melihat nomor soal beserta huruf jawabanmu.</div>
+    <button id="btnStart" class="btn-green start-btn">MULAI</button>
+  </div>
+
+  <!-- KUIS -->
+  <div id="quiz" hidden>
+    <div class="card" style="padding:16px 20px">
+      <div class="topbar">
+        <div class="progress" id="prog">Soal 1 dari 50</div>
+        <button class="linkbtn" id="btnList" aria-expanded="false">Daftar Soal</button>
+      </div>
+      <div class="bar"><i id="barFill"></i></div>
+      <div id="listPanel" hidden>
+        <div class="grid" id="grid"></div>
+        <div class="legend">
+          <span style="--c:var(--indigo)">Dijawab</span><span style="--c:var(--amber)">Ragu-ragu</span>
+          <span style="--c:var(--green)">Benar</span><span style="--c:var(--red)">Salah</span><span style="--c:var(--line)">Belum dijawab</span>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="tag" id="qTag"></div>
+      <div id="qPassage"></div>
+      <div class="stem" id="qStem"></div>
+      <div class="opts" id="qOpts"></div>
+      <label class="ragu-row" id="raguRow"><input type="checkbox" id="chkRagu"> Ragu-ragu</label>
+      <div id="qFb"></div>
+      <div class="nav">
+        <button id="btnPrev">‹ Sebelumnya</button>
+        <div class="mid"><button id="btnCheck" class="btn-primary">Cek Jawaban</button></div>
+        <button id="btnNext">Berikutnya ›</button>
+      </div>
+      <button id="btnFinish" class="btn-green" style="width:100%;margin-top:12px">Selesai</button>
+      <div class="finish-row"><button id="btnFinish" class="btn-green">Selesai &amp; Lihat Evaluasi</button></div>
+      <div id="confirmBox"></div>
+    </div>
+  </div>
+
+  <!-- HASIL -->
+  <div id="result" class="card" hidden>
+    <div class="eyebrow">Kuis selesai</div>
+    <h2 style="font-size:28px">Rekap Latihan Bahasa Jawa</h2>
+    <div class="score" id="scoreBox"></div>
+    <h3 style="margin:8px 0 4px">Ketuntasan per materi</h3>
+    <div class="rec" id="recBox"></div>
+    <div id="saranBox" class="howto"></div>
+    <h3 style="margin:22px 0 4px">Evaluasi dan pembahasan semua soal</h3>
+    <div class="filters" id="filters"><button data-f="all" class="on">Semua</button><button data-f="no">Salah</button><button data-f="empty">Tidak dijawab</button><button data-f="ok">Benar</button></div>
+    <div id="evalList" class="evl"></div>
+    <div class="evalbox" id="evalNote"></div>
+    <h3 style="margin:20px 0 6px">Pembahasan &amp; Evaluasi Semua Soal</h3>
+    <div class="filters" role="group" aria-label="Saring soal">
+      <button class="flt on" data-f="all">Semua</button><button class="flt" data-f="ok">Benar</button><button class="flt" data-f="no">Salah / belum dijawab</button>
+    </div>
+    <div id="evalList" class="evlist"></div>
+    <div class="nav" style="justify-content:flex-start">
+      <button id="btnReview">Kembali ke soal</button>
+      <button id="btnRestart" class="btn-green">Ulangi dari awal</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const P = {
+sampah:`<b>Teks Sesorah Ketua OSIS</b>
+(1) Para bapak ibu guru ingkang kula hurmati, saha para kanca siswa ingkang kula tresnani.
+(2) Sumangga kita ngaturaken puji syukur dhumateng Gusti Ingkang Maha Kuwaos, awit saking peparingipun kita saged kempal wonten ing papan punika kanthi wilujeng.
+(3) Wonten ing kalodhangan punika, kula badhe ngaturaken bab pilah sampah. Saben dinten, sekolah kita ngasilaken sampah kirang langkung 50 kg. Saking cacah punika, 60% arupi sampah organik kados godhong garing lan turahan panganan. Sampah punika asring namung dipuntumpuk ing wingking sekolah.
+(4) Pramila saking punika, sumangga kita miwiti milah sampah organik lan anorganik wiwit saking kelas piyambak-piyambak. Sampah organik saged dipundadosaken kompos, dene sampah anorganik saged dipunsetor dhateng bank sampah sekolah.
+(5) Mekaten atur kula, menawi wonten klenta-klentuning atur, kula nyuwun agunging pangapunten. Wassalamu'alaikum warahmatullahi wabarakatuh.`,
+disiplin:`<b>Pethikan Sesorah</b>
+"... Para kanca ingkang kula tresnani, disiplin wekdal punika kunci kasil ing sinau. Siswa ingkang disiplin mangertos kapan wekdalipun sinau lan kapan wekdalipun ngaso. Sekolah kita mlebet jam 07.00, nanging taksih wonten kanca ingkang asring telat. Miturut data BK, cacahing siswa ingkang telat mudhun saking 25 dados 8 siswa saben wulan sasampunipun wonten program piket disiplin. Kula nggadhahi pamanggih, disiplin wekdal punika bab ingkang paling gampil dipuntindakaken. Pramila, sumangga saben dinten kita nambah wekdal sinau mandiri 30 menit wonten ing griya. Ujian akhir semester badhe kawiwitan tanggal 8 Desember ..."`,
+kumba:`<b>Sang Kumbakarna</b>
+(1) Kumbakarna iku satriya raseksa saka negara Ngalengka, adhine Prabu Rahwana. Nalika isih enom, Kumbakarna tapa brata kanthi temen. Sejatine dheweke arep nyuwun dhampar (kursi) Bathara Indra. Nanging, para dewa kuwatir yen raseksa iku nduweni panguwasa gedhe, mula ilate dikaplintir dening Dewi Saraswati saengga dheweke kleru ngucap "Nidra" (turu) dudu "Indra". Panyuwunan iku dikabulake, mula Kumbakarna turu nem sasi lawase lan mung melek sedina.
+(2) Prabu Rahwana nyulik Dewi Sinta, garwane Prabu Rama. Wibisana, adhine Rahwana kang wuragil, ngelingake supaya Dewi Sinta dibalekake marang Rama. Rahwana nesu banget, Wibisana malah diusir saka Ngalengka. Wibisana banjur nyuwita marang Prabu Rama.
+(3) Nalika wadyabala Ngalengka akeh kang kalah, Kumbakarna digugah saka turune. Kumbakarna uga ora sarujuk karo tumindake Rahwana lan wis kaping pirang-pirang ngelingake. Sanajan mangkono, dheweke tetep maju perang. Kumbakarna ngendika, "Aku maju perang ora mbelani Kangmas Rahwana kang luput, nanging mbelani bumi Ngalengka, tanah wutah getihku."
+(4) Ing paprangan, Wibisana nemoni Kumbakarna lan ngajak supaya melu Prabu Rama. Kumbakarna mangsuli, "Dhimas Wibisana, aku ngerti Kangmas Rahwana luput. Nanging aku ora bakal ninggalake negaraku kang lagi nandhang kasusahan. Becik aku gugur ing bumi kelairanku."
+(5) Kumbakarna perang kanthi gagah prakosa, akeh wadyabala wanara kang tiwas. Pungkasane Kumbakarna gugur dening panahe Prabu Rama lan Laksmana. Kumbakarna gugur minangka satriya kang bela negara.`,
+kali:`<b>Kali Sing Nangis</b>
+Kaline saiki nangis
+banyune butheg ireng
+iwak-iwak padha minggat
+kebak sampah plastik lan reregeding pabrik
+
+Biyen bocah-bocah padha adus kungkum
+gegojegan ing pinggir kali
+saiki mung ambu banger
+kang nyebar ing awang-awang
+
+Ayo kanca, aja mbuwang sampah ing kali
+resikana, tandurana wit ing pinggire
+supaya kali bisa mesem maneh
+nggawa urip kanggo anak putu`,
+guru:`<b>Guru, Damar ing Atiku</b>
+Guru, sliramu damar ing atiku
+madhangi dalan kang peteng
+nalika aku durung ngerti apa-apa
+sliramu sabar nuntun lakuku
+
+Sliramu nyebar wiji kawruh
+ing pategalan atiku kang garing
+saben dina disiram tresna
+ngenteni tuwuh dadi wit kang ngayomi
+
+Sanajan kesel ora tau sambat
+sanajan muridmu bandel tetep mesem
+matur nuwun guru
+jasamu ora bakal ilang saka atiku`,
+basa:`<b>Basa Jawa, Ibu Kang Sabar</b>
+Basa Jawa, sliramu ibu kang sabar
+nggendhong unggah-ungguh lan tata krama
+ngajari aku matur alus marang wong tuwa
+
+Saiki sliramu kerep dilalekake
+bocah-bocah luwih seneng basa liya
+krama alus dianggep angel lan kuna
+sliramu mung meneng, tetep ngenteni
+
+Ayo kanca, aja isin nganggo basa Jawa
+ing omah, ing sekolah, ing ngendi wae
+supaya ibu ora nangis
+amarga ditinggal anak-anake dhewe`
+};
+const M1="Sesorah", M2="Ramayana “Sang Kumbakarna”", M3="Geguritan";
+const Q = [
+// ===== SESORAH 1-17 =====
+{m:M1,t:"Sesorah: ancas",p:"sampah",q:"Ancas utama sesorah Ketua OSIS ing ndhuwur yaiku …",o:["Nglaporake cacahing sampah sekolah marang bapak ibu guru","Ngajak para siswa milah sampah organik lan anorganik wiwit saka kelas","Ngumumake dibukane bank sampah sekolah anyar","Nyalahake siswa kang asring mbuwang sampah sembarangan"],a:1,e:"Ancas (tujuan) sesorah katon ing paragraf (4): “sumangga kita miwiti milah sampah organik lan anorganik wiwit saking kelas piyambak-piyambak”. Data ing paragraf (3) mung dadi dhasar, dene intine yaiku ngajak milah sampah."},
+{m:M1,t:"Sesorah: struktur",p:"sampah",q:"Paragraf (1) sesorah ing ndhuwur kalebu perangan struktur …",o:["Isi","Panutup","Pambuka (atur pakurmatan/salam)","Dudutan (kesimpulan)"],a:2,e:"Paragraf (1) isine atur pakurmatan marang para rawuh (“Para bapak ibu guru ingkang kula hurmati…”). Iki kalebu perangan pambuka sesorah, bebarengan karo salam lan puji syukur ing paragraf (2)."},
+{m:M1,t:"Sesorah: data (numerasi)",p:"sampah",q:"Miturut sesorah, sekolah ngasilake sampah 50 kg saben dina lan 60% arupa sampah organik. Yen sekolah mlebu 6 dina sajrone seminggu, cacahing sampah organik sajrone seminggu yaiku …",o:["30 kg","150 kg","180 kg","300 kg"],a:2,e:"Sampah organik saben dina = 60% × 50 kg = 30 kg. Sajrone 6 dina sekolah = 30 kg × 6 = 180 kg."},
+{m:M1,t:"Sesorah: data (numerasi)",p:"sampah",q:"Sekolah nduweni komposter kanthi kapasitas 150 kg saben minggu. Adhedhasar data sesorah (sampah organik 30 kg saben dina, 6 dina sekolah), dudutan kang trep yaiku …",o:["Komposter cukup, malah isih turah 30 kg","Komposter ora cukup, isih ana turahan sampah organik 30 kg saben minggu","Komposter cukup pas, ora ana turahan","Komposter ora cukup, turahane 150 kg saben minggu"],a:1,e:"Sampah organik seminggu = 30 × 6 = 180 kg, dene kapasitas komposter 150 kg. 180 − 150 = 30 kg. Dadi komposter ora cukup, isih ana 30 kg sampah organik kang ora bisa diolah, saengga perlu tambahan komposter."},
+{m:M1,t:"Sesorah: fungsi paragraf",p:"sampah",q:"Fungsi paragraf (3) tumrap sakabehing sesorah yaiku …",o:["Nutup sesorah kanthi nyuwun pangapura","Ngaturake pakurmatan marang para rawuh","Nyuguhake kahanan masalah lan data minangka dhasar ajakan ing paragraf sabanjure","Ngaturake puji syukur marang Gusti"],a:2,e:"Paragraf (3) nyritakake masalah (sampah 50 kg/dina, 60% organik, mung ditumpuk). Data iki dadi alesan/dhasar kang nguatake ajakan milah sampah ing paragraf (4). Dadi paragraf (3) kalebu perangan isi kang nyengkuyung ajakan."},
+{m:M1,t:"Sesorah: unggah-ungguh basa",p:"sampah",q:"Ragam basa (unggah-ungguh basa) kang digunakake ing sesorah ing ndhuwur yaiku …",o:["Ngoko lugu","Ngoko alus","Krama lugu","Krama alus"],a:3,e:"Sesorah nganggo tembung krama lan krama inggil kayata ingkang kula hurmati, ngaturaken, dhumateng, nyuwun agunging pangapunten. Sesorah ing ngarepe guru lan kanca-kanca sacara resmi mesthine nganggo basa krama alus."},
+{m:M1,t:"Sesorah: unggah-ungguh basa",q:"Ukara ngoko <i>“Yen ana kaluputanku, aku njaluk ngapura.”</i> Owahana dadi basa krama alus kanggo panutup sesorah!",o:["Menawi wonten kalepatan kula, kula nyuwun pangapunten.","Yen wonten kaluputanku, aku nyuwun ngapura.","Menawi ana kalepatan kula, kula njaluk pangapunten.","Menawi wonten kaluputanmu, panjenengan nyuwun ngapura."],a:0,e:"Yen → menawi, ana → wonten, kaluputan → kalepatan, -ku/aku → kula, njaluk → nyuwun, ngapura → pangapunten. Pilihan liyane isih nyampur tembung ngoko (aku, ana, njaluk) utawa ngowahi sing duwe kalepatan."},
+{m:M1,t:"Sesorah: pambuka",q:"Kowe arep sesorah ing ngarepe para wali murid nalika acara pisah-pisahan kelas IX. Ukara pambuka kang paling trep yaiku …",o:["Hai kanca-kanca kabeh, piye kabare?","Para rawuh, mliginipun bapak ibu wali murid ingkang kula hurmati.","Bapak ibu kabeh, aku arep ngomong sedhela.","Para wali murid, rungokna omonganku iki."],a:1,e:"Pambuka sesorah ing ngarepe wong tuwa kudu nganggo atur pakurmatan kanthi basa krama alus, kayata “Para rawuh, mliginipun bapak ibu wali murid ingkang kula hurmati”. Pilihan liyane nganggo basa ngoko lan ora trep unggah-ungguhe."},
+{m:M1,t:"Sesorah: gagasan pokok",p:"disiplin",q:"Gagasan utama pethikan sesorah ing ndhuwur yaiku …",o:["Disiplin wektu minangka kunci kasil ing sinau","Jadwal ujian akhir semester","Hukuman tumrap siswa kang telat","Program piket kelas"],a:0,e:"Ukara utama pethikan yaiku “disiplin wekdal punika kunci kasil ing sinau”. Ukara-ukara liyane (data telat, ajakan sinau mandiri) nyengkuyung gagasan iki."},
+{m:M1,t:"Sesorah: data (numerasi)",p:"disiplin",q:"Pamicara ngajak nambah wektu sinau mandiri 30 menit saben dina. Yen ditindakake terus sajrone 40 dina, tambahan wektu sinaune yaiku …",o:["12 jam","15 jam","20 jam","24 jam"],a:2,e:"30 menit × 40 dina = 1.200 menit. 1.200 : 60 = 20 jam."},
+{m:M1,t:"Sesorah: fakta lan opini",p:"disiplin",q:"Ing antarane pratelan saka pethikan sesorah ing ngisor iki, kang kalebu <b>opini</b> yaiku …",o:["Sekolah kita mlebet jam 07.00.","Ujian akhir semester badhe kawiwitan tanggal 8 Desember.","Cacahing siswa ingkang telat mudhun saking 25 dados 8 siswa saben wulan.","Disiplin wekdal punika bab ingkang paling gampil dipuntindakaken."],a:3,e:"Opini yaiku panemu pribadi kang durung mesthi bener lan ora bisa dibuktekake. Pratelan “paling gampil dipuntindakaken” iku panemune pamicara (malah dibukani “kula nggadhahi pamanggih”). Telu liyane fakta amarga bisa dibuktekake (jam, tanggal, data BK)."},
+{m:M1,t:"Sesorah: argumentasi",p:"disiplin",q:"Bukti kang paling kuat kanggo nyengkuyung ajakan pamicara supaya siswa disiplin yaiku …",o:["Pamicara nduweni panemu yen disiplin iku gampang","Data BK: siswa kang telat mudhun saka 25 dadi 8 sawise program piket disiplin","Ujian semester diwiwiti tanggal 8 Desember","Sekolah mlebu jam 07.00"],a:1,e:"Bukti kang paling kuat yaiku data kang bisa diukur lan nuduhake asil nyata. Data BK mbuktekake yen disiplin (program piket) bisa ngurangi siswa telat saka 25 dadi 8. Panemu pribadi ora kuwat dadi bukti."},
+{m:M1,t:"Sesorah: struktur",q:"Urutan struktur sesorah kang trep yaiku …",o:["Isi – pambuka – panutup","Pambuka – panutup – isi","Pambuka – isi – panutup","Panutup – isi – pambuka"],a:2,e:"Struktur sesorah: (1) Pambuka: salam, atur pakurmatan, puji syukur; (2) Isi: underaning prakara/gagasan pokok, alesan, data, ajakan; (3) Panutup: dudutan, pangarep-arep, nyuwun pangapura, salam panutup."},
+{m:M1,t:"Sesorah: nyusun sesorah",q:"Gatekna ukara-ukara acak ing ngisor iki!<br>(1) Mekaten atur kula, matur nuwun.<br>(2) Para kanca ingkang kula tresnani.<br>(3) Sumangga kita njagi kebersihan kelas.<br>(4) Kelas ingkang resik ndadosaken sinau langkung sekeca.<br>Urutan kang trep supaya dadi sesorah cekak kang runtut yaiku …",o:["1 – 2 – 3 – 4","2 – 4 – 3 – 1","4 – 2 – 1 – 3","3 – 1 – 4 – 2"],a:1,e:"Sesorah diwiwiti pambuka/pakurmatan (2), banjur isi: alesan (4) lan ajakan (3), lan ditutup panutup (1). Dadi urutane 2 – 4 – 3 – 1."},
+{m:M1,t:"Sesorah: nyajikake (numerasi)",q:"Naskah sesorah Rina cacahe 750 tembung. Yen Rina maca kanthi kacepetan 125 tembung saben menit, suwene Rina nyajikake sesorah yaiku …",o:["5 menit","6 menit","7 menit","8 menit"],a:1,e:"Durasi = cacah tembung : kacepetan = 750 : 125 = 6 menit."},
+{m:M1,t:"Sesorah: penilaian (numerasi)",q:"Tabel biji lomba sesorah:<div class='tbl'><table><tr><th>Peserta</th><th>Isi</th><th>Basa</th><th>Ekspresi</th></tr><tr><td>Ani</td><td>85</td><td>80</td><td>90</td></tr><tr><td>Budi</td><td>90</td><td>85</td><td>77</td></tr><tr><td>Citra</td><td>80</td><td>88</td><td>90</td></tr></table></div>Peserta kang biji rata-ratane paling dhuwur yaiku …",o:["Ani, rata-rata 85","Budi, rata-rata 84","Citra, rata-rata 86","Ani lan Citra padha 86"],a:2,e:"Ani = (85+80+90):3 = 255:3 = 85. Budi = (90+85+77):3 = 252:3 = 84. Citra = (80+88+90):3 = 258:3 = 86. Dadi sing paling dhuwur Citra kanthi rata-rata 86."},
+{m:M1,t:"Sesorah: evaluasi penyajian",q:"Biji sesorah Dimas:<div class='tbl'><table><tr><th>Aspek</th><th>Lafal</th><th>Intonasi</th><th>Unggah-ungguh basa</th><th>Ekspresi</th></tr><tr><td>Biji</td><td>85</td><td>88</td><td>70</td><td>82</td></tr></table></div>Saran perbaikan kang paling trep kanggo Dimas yaiku …",o:["Nglatih ekspresi supaya luwih semangat","Nyinau maneh panganggone basa krama alus kang trep karo para rawuh","Nyepetake anggone maca naskah","Nambahi swara supaya luwih banter"],a:1,e:"Aspek kang bijine paling endhek yaiku unggah-ungguh basa (70). Mula saran kang trep yaiku nyinau maneh panganggone basa krama alus/unggah-ungguh basa ing sesorah."},
+// ===== RAMAYANA 18-34 =====
+{m:M2,t:"Kumbakarna: gagasan pokok",p:"kumba",q:"Gagasan pokok paragraf (2) teks “Sang Kumbakarna” yaiku …",o:["Kumbakarna tapa nyuwun dhampar Bathara Indra","Wibisana ngelingake Rahwana supaya mbalekake Sinta, nanging malah diusir","Kumbakarna digugah saka turune","Kumbakarna gugur dening panahe Rama"],a:1,e:"Paragraf (2) nyritakake Rahwana nyulik Sinta, Wibisana ngelingake supaya Sinta dibalekake, banjur Wibisana diusir lan nyuwita marang Rama. Intine: Wibisana ngelingake Rahwana nanging diusir."},
+{m:M2,t:"Kumbakarna: sebab-akibat",p:"kumba",q:"Sebabe Kumbakarna turu nem sasi lan mung melek sedina yaiku …",o:["Kumbakarna diukum Prabu Rahwana","Kumbakarna kesel sawise perang","Kumbakarna kleru ngucap “Nidra” (turu) amarga ilate dikaplintir dening Dewi Saraswati","Kumbakarna kena panahe Laksmana"],a:2,e:"Paragraf (1): Kumbakarna arep nyuwun dhampar Bathara Indra, nanging ilate dikaplintir Dewi Saraswati saengga kleru ngucap “Nidra” (turu). Panyuwunan iku dikabulake, mula dheweke turu nem sasi lan melek sedina."},
+{m:M2,t:"Kumbakarna: watak paraga",p:"kumba",q:"Bedane sikap Kumbakarna lan Wibisana tumrap tumindake Rahwana yaiku …",o:["Kumbakarna sarujuk karo Rahwana, Wibisana ora sarujuk","Loro-lorone ora sarujuk; Wibisana milih nyuwita Rama, dene Kumbakarna tetep ing Ngalengka kanggo mbela negara","Loro-lorone sarujuk lan mbelani Rahwana","Wibisana mbelani Rahwana, Kumbakarna nyuwita Rama"],a:1,e:"Kekarone padha ora sarujuk lan wis ngelingake Rahwana. Bedane: Wibisana ninggalake Ngalengka lan nyuwita Rama (mbela kabeneran), dene Kumbakarna tetep maju perang mbela bumi Ngalengka, dudu mbela kaluputane Rahwana."},
+{m:M2,t:"Kumbakarna: data (numerasi)",p:"kumba",q:"Siji siklus Kumbakarna yaiku turu nem sasi banjur melek sedina. Yen 1 sasi dianggep 30 dina, cacahing dina sajrone 5 siklus yaiku …",o:["900 dina","905 dina","910 dina","185 dina"],a:1,e:"Siji siklus = (6 × 30) + 1 = 181 dina. Lima siklus = 181 × 5 = 905 dina."},
+{m:M2,t:"Kumbakarna: makna tembung",p:"kumba",q:"“… nanging mbelani bumi Ngalengka, tanah <b>wutah getihku</b>.” Makna tembung <i>wutah getih</i> ing ukara kasebut yaiku …",o:["Papan perang","Tanah kelairan (tanah air)","Papan pakuburan","Tanah jajahan"],a:1,e:"“Tanah wutah getih” tegese papan nalika getih kawitan tumetes, yaiku tanah kelairan utawa tanah air. Mula Kumbakarna nduweni rasa tresna lan kuwajiban mbela Ngalengka."},
+{m:M2,t:"Kumbakarna: isi wicara",p:"kumba",q:"Miturut wicarane Kumbakarna marang Wibisana, ancase Kumbakarna maju perang yaiku …",o:["Mbelani tumindake Rahwana kang nyulik Sinta","Golek pangkat lan bandha","Mbela negara Ngalengka, tanah kelairane, kang lagi nandhang kasusahan","Mbales ukumane Wibisana"],a:2,e:"Kumbakarna ngendika: “Aku maju perang ora mbelani Kangmas Rahwana kang luput, nanging mbelani bumi Ngalengka” lan “aku ora bakal ninggalake negaraku kang lagi nandhang kasusahan”. Ancase yaiku bela negara."},
+{m:M2,t:"Kumbakarna: watak paraga",q:"<i>“Dhimas Wibisana, aku ngerti Kangmas Rahwana luput. Nanging aku ora bakal ninggalake negaraku kang lagi nandhang kasusahan. Becik aku gugur ing bumi kelairanku.”</i><br>Watak Kumbakarna adhedhasar pangucape yaiku …",o:["Jujur lan tresna marang negara (patriotik)","Angkuh lan sombong","Licik lan seneng ngapusi","Wedi lan gampang nyerah"],a:0,e:"Kumbakarna jujur ngakoni yen Rahwana luput, lan tetep setya ora ninggalake negarane nganti siap gugur. Iki nuduhake watak jujur, setya, lan tresna marang tanah air (patriotik)."},
+{m:M2,t:"Kumbakarna: nilai karakter",q:"Andi ora sarujuk karo keputusane ketua kelas kang kleru lan wis ngandhani kanthi becik. Nanging nalika kelase kudu makili sekolah ing lomba kebersihan, Andi tetep nyambut gawe temenan kanggo jeneng apik kelas lan sekolahe. Sikap Andi padha karo sikap Kumbakarna, yaiku …",o:["Seneng mbantah pimpinan","Tetep tanggung jawab lan mbela kepentingan bebarengan sanajan ora sarujuk karo tumindake pimpinan","Ninggalake kanca-kancane nalika ana masalah","Manut wae marang pimpinan sanajan pimpinane luput"],a:1,e:"Kumbakarna ngelingake Rahwana kang luput, nanging tetep mbela negarane. Andi uga ngandhani ketua kelas kang kleru, nanging tetep tanggung jawab kanggo jeneng apik kelas/sekolah. Kekarone mbela kepentingan bebarengan, dudu kaluputane pimpinan."},
+{m:M2,t:"Kumbakarna: data (numerasi)",q:"Ing adegan perang, wadyabala wanara cacahe 2.400. Sapratelu wolune (3/8) tiwas dening Kumbakarna, lan saprapat (1/4) tatu banjur mundur. Cacahing wanara kang isih maju perang yaiku …",o:["600","900","1.200","1.500"],a:1,e:"Tiwas = 3/8 × 2.400 = 900. Tatu = 1/4 × 2.400 = 600. Sisa = 2.400 − 900 − 600 = 900 wanara."},
+{m:M2,t:"Ramayana: data survei (numerasi)",q:"Asil survei tokoh Ramayana kang dikagumi 40 murid:<div class='tbl'><table><tr><th>Tokoh</th><th>Rama</th><th>Kumbakarna</th><th>Hanoman</th><th>Sinta</th><th>Wibisana</th></tr><tr><td>Murid</td><td>12</td><td>10</td><td>8</td><td>6</td><td>4</td></tr></table></div>Persentase murid kang ngagumi Kumbakarna lan Hanoman yaiku …",o:["25%","40%","45%","50%"],a:2,e:"Kumbakarna + Hanoman = 10 + 8 = 18 murid. Persentase = 18/40 × 100% = 45%."},
+{m:M2,t:"Kumbakarna: tema",p:"kumba",q:"Tema teks “Sang Kumbakarna” yaiku …",o:["Katresnan Rama lan Sinta","Kasetyan lan rasa tresna marang tanah air (bela negara)","Kasaktene para dewa","Kasugihan negara Ngalengka"],a:1,e:"Crita iki fokus marang Kumbakarna kang tetep mbela Ngalengka sanajan ngerti ratune luput. Mula temane yaiku kasetyan lan tresna marang tanah air (patriotisme/bela negara)."},
+{m:M2,t:"Kumbakarna: latar",p:"kumba",q:"Latar papan kang dadi pusering konflik ing teks “Sang Kumbakarna” yaiku …",o:["Kahyangan","Negara Ayodya","Negara Ngalengka","Gunung Mahendra"],a:2,e:"Konflik (Rahwana nyulik Sinta, Wibisana diusir, Kumbakarna mbela negara nganti gugur) kabeh dumadi ing negara Ngalengka lan paprangane."},
+{m:M2,t:"Kumbakarna: alur",p:"kumba",q:"Gatekna kedadeyan ing ngisor iki!<br>(1) Kumbakarna digugah saka turune.<br>(2) Rahwana nyulik Dewi Sinta.<br>(3) Wibisana diusir saka Ngalengka.<br>(4) Kumbakarna gugur dening panahe Rama lan Laksmana.<br>(5) Kumbakarna nolak ajakane Wibisana.<br>Urutan alur kang trep yaiku …",o:["2 – 3 – 1 – 5 – 4","1 – 2 – 3 – 4 – 5","2 – 1 – 3 – 4 – 5","3 – 2 – 5 – 1 – 4"],a:0,e:"Urutane: Rahwana nyulik Sinta (2) → Wibisana ngelingake lan diusir (3) → Kumbakarna digugah (1) → Wibisana ngajak, Kumbakarna nolak (5) → Kumbakarna gugur (4). Alur iki kalebu alur maju."},
+{m:M2,t:"Kumbakarna: amanat",p:"kumba",q:"Pesen moral teks “Sang Kumbakarna” kang paling trep ditrapake ing urip saben dina yaiku …",o:["Turu kang suwe supaya awak sehat","Tresnaa marang tanah air lan wania ngelingake wong kang tumindak luput","Manuta marang sedulur tuwa senajan tumindake luput","Lungaa saka omah yen ana masalah"],a:1,e:"Kumbakarna wani ngelingake Rahwana kang luput lan tetep tresna marang negarane. Pesen iki bisa ditrapake: tresna tanah air (contone sinau temen kanggo bangsa) lan wani ngelingake kanthi becik yen ana kanca kang tumindak salah."},
+{m:M2,t:"Ramayana: budaya ing Indonesia",q:"Candhi ing Indonesia kang nduweni relief crita Ramayana yaiku …",o:["Candhi Borobudur","Candhi Prambanan","Candhi Mendut","Candhi Muara Takus"],a:1,e:"Relief crita Ramayana kapahat ing Candhi Prambanan (candhi Hindu, ing candhi Siwa lan Brahma). Candhi Panataran ing Blitar uga nduweni relief Ramayana. Borobudur lan Mendut iku candhi Buddha kang reliefe crita Buddha."},
+{m:M2,t:"Ramayana: pagelaran (numerasi)",q:"Pagelaran wayang lakon “Kumbakarna Gugur” direncanakake 4 jam. Adegan 1 butuh 1/4 wektu, adegan 2 butuh 1/3 wektu, lan adegan 3 butuh 1/6 wektu. Sisane kanggo adegan pungkasan. Suwene adegan pungkasan yaiku …",o:["40 menit","50 menit","60 menit","80 menit"],a:2,e:"4 jam = 240 menit. 1/4 + 1/3 + 1/6 = 3/12 + 4/12 + 2/12 = 9/12. Sisa = 3/12 = 1/4. Adegan pungkasan = 1/4 × 240 = 60 menit."},
+{m:M2,t:"Kumbakarna: evaluasi tumindak",q:"Ing ngisor iki panemu bab tumindake Kumbakarna. Panemu kang paling trep yaiku …",o:["Kumbakarna luput amarga mbelani Rahwana kang nyulik Sinta","Kumbakarna pantes dituladha rasa tresnane marang negara, sanajan dheweke ora sarujuk karo tumindake ratune","Kumbakarna kalebu paraga kang wedi lan ngedohi perang","Kumbakarna maju perang mung amarga kepengin pangkat"],a:1,e:"Kumbakarna ora mbelani kaluputane Rahwana (dheweke malah ngelingake), nanging mbela tanah kelairane. Mula panemu kang trep: rasa tresnane marang negara pantes dituladha. Panemu liyane ora cocog karo isi teks."},
+// ===== GEGURITAN 35-50 =====
+{m:M3,t:"Geguritan: tema",p:"kali",q:"Tema geguritan “Kali Sing Nangis” yaiku …",o:["Kaendahan kali ing desa","Karusakan/reregeding kali amarga tumindake manungsa (lingkungan)","Bocah-bocah dolanan ing kali","Iwak ing kali"],a:1,e:"Geguritan nggambarake kali kang butheg, kebak sampah lan reregeding pabrik, iwake minggat, ambune banger. Temane yaiku lingkungan, mligine karusakan/pencemaran kali."},
+{m:M3,t:"Geguritan: tembung entar",p:"kali",q:"Irah-irahan lan larik “<b>Kaline saiki nangis</b>” nduweni teges entar (kiasan) …",o:["Kali kebanjiran amarga udan","Kali kang kahanane rusak lan sengsara amarga reged/kacemar","Kali kang banyune bening","Ana wong nangis ing pinggir kali"],a:1,e:"Kali ora bisa nangis temenan. Tembung “nangis” ing kene tegese kiasan: kali nandhang kasangsaran amarga rusak lan kacemar dening sampah lan limbah."},
+{m:M3,t:"Geguritan: tembung rangkep",p:"kali",q:"Tembung “<b>gegojegan</b>” ing larik “gegojegan ing pinggir kali” kalebu tembung rangkep jinis …",o:["Dwilingga","Dwilingga salin swara","Dwipurwa","Dwiwasana"],a:2,e:"Gegojegan saka tembung lingga “gojeg”, wanda wiwitan “go” dirangkep dadi “ge-” (ge + gojeg + an). Rangkep wanda wiwitan diarani dwipurwa. Bandhingna: iwak-iwak lan bocah-bocah = dwilingga, bolak-balik = dwilingga salin swara, cekikik = dwiwasana."},
+{m:M3,t:"Geguritan: struktur (numerasi)",p:"kali",q:"Geguritan “Kali Sing Nangis” dumadi saka 3 pada, saben pada 4 larik. Yen ditulis ulang lan saben pada ditambahi 2 larik, cacahing larik geguritan anyar yaiku …",o:["12 larik","14 larik","15 larik","18 larik"],a:3,e:"Saben pada dadi 4 + 2 = 6 larik. Telung pada = 3 × 6 = 18 larik."},
+{m:M3,t:"Geguritan: amanat",p:"kali",q:"Tumindak nyata kang paling trep karo amanat pada katelu geguritan “Kali Sing Nangis” yaiku …",o:["Adus kungkum ing kali bebarengan kanca","Melu kerja bakti ngresiki kali lan nandur wit ing pinggire","Mancing iwak ing kali saben dina","Nggawe foto kali kang reged banjur diunggah wae"],a:1,e:"Pada katelu ngajak: “aja mbuwang sampah ing kali, resikana, tandurana wit ing pinggire”. Tumindak nyata kang trep yaiku kerja bakti ngresiki kali lan nandur wit."},
+{m:M3,t:"Geguritan: tema",p:"guru",q:"Tema geguritan “Guru, Damar ing Atiku” yaiku …",o:["Jasa lan katresnane guru marang muride","Kahanan sekolah kang rusak","Murid kang bandel","Kahanan tegalan kang garing"],a:0,e:"Geguritan iki nggambarake guru kang madhangi, nuntun, nyebar kawruh, sabar, lan ora tau sambat. Temane yaiku jasa (pakaryan) lan katresnane guru."},
+{m:M3,t:"Geguritan: tembung entar",p:"guru",q:"Ing larik “Guru, sliramu <b>damar</b> ing atiku”, tembung <i>damar</i> nduweni teges kiasan …",o:["Lampu teplok kang dicumbukake","Pepadhang/penuntun kang menehi ilmu lan pitutur","Geni kang mbebayani","Srengenge kang panas"],a:1,e:"Damar tegese lampu/pepadhang. Ing geguritan, guru diumpamakake damar amarga madhangi “dalan kang peteng” (ora ngerti) kanthi ilmu lan pitutur, dadi pepadhang lan penuntun urip."},
+{m:M3,t:"Geguritan: maca geguritan (numerasi)",p:"guru",q:"Geguritan “Guru, Damar ing Atiku” dumadi saka 3 pada, saben pada 4 larik. Yen maca saben larik butuh 4 detik lan jeda antar pada 3 detik, total wektu maca geguritan yaiku …",o:["48 detik","51 detik","54 detik","57 detik"],a:2,e:"Cacah larik = 3 × 4 = 12 larik → 12 × 4 detik = 48 detik. Jeda antar pada ana 2 (antarane pada 1–2 lan 2–3) → 2 × 3 = 6 detik. Total = 48 + 6 = 54 detik."},
+{m:M3,t:"Geguritan: diksi lan citraan",p:"guru",q:"“Sliramu nyebar <b>wiji</b> kawruh … ngenteni tuwuh dadi <b>wit</b> kang ngayomi”. Gagasan kang diwakili pilihan tembung <i>wiji</i> lan <i>wit</i> yaiku …",o:["Guru seneng tetanen","Ilmu sithik kang diwenehake guru tuwuh ndadekake murid dadi pribadi kang migunani lan bisa ngayomi liyan","Murid kudu nandur wit ing sekolah","Guru ngenteni panen ing tegalan"],a:1,e:"Wiji (biji) = ilmu kawruh kang diwenehake guru; wit kang ngayomi = murid kang wis dadi wong migunani. Diksi iki nggambarake proses pendhidhikan: saka ilmu sithik, dirabuk tresna, tuwuh dadi pribadi kang becik."},
+{m:M3,t:"Geguritan: isi lan rasa",p:"guru",q:"“Sanajan kesel ora tau sambat / sanajan muridmu bandel tetep mesem”. Larik kasebut nggambarake sikap guru kang …",o:["Gampang nesu lan kesel","Sabar, ikhlas, lan tetep tresna marang murid","Ora peduli marang murid","Seneng sambat marang murid"],a:1,e:"Guru tetep ora sambat sanajan kesel, tetep mesem sanajan muride bandel. Iki nggambarake sikap sabar, ikhlas, lan tresna marang murid."},
+{m:M3,t:"Geguritan: isi",p:"basa",q:"Isi pada kapindho geguritan “Basa Jawa, Ibu Kang Sabar” yaiku …",o:["Basa Jawa ngajari unggah-ungguh lan tata krama","Basa Jawa saiki kerep dilalekake, bocah-bocah luwih seneng basa liya lan nganggep krama alus angel","Ajakan nganggo basa Jawa ing ngendi wae","Ibu kang nangis amarga ditinggal anake"],a:1,e:"Pada kapindho: “Saiki sliramu kerep dilalekake / bocah-bocah luwih seneng basa liya / krama alus dianggep angel lan kuna”. Isine yaiku basa Jawa wiwit dilalekake dening generasi mudha."},
+{m:M3,t:"Geguritan: data (numerasi)",q:"Asil survei basa kang digunakake 60 murid ing omah saben dina:<div class='tbl'><table><tr><th>Basa</th><th>Indonesia</th><th>Jawa</th><th>Campuran</th><th>Asing</th></tr><tr><td>Murid</td><td>33</td><td>15</td><td>9</td><td>3</td></tr></table></div>Persentase murid kang nganggo basa Jawa yaiku …",o:["15%","20%","25%","30%"],a:2,e:"Persentase = 15/60 × 100% = 25%."},
+{m:M3,t:"Geguritan: data lan isi",p:"basa",q:"Adhedhasar survei (mung 25% murid nganggo basa Jawa ing omah, 55% nganggo basa Indonesia) lan isi pada kapindho geguritan “Basa Jawa, Ibu Kang Sabar”, dudutan kang trep yaiku …",o:["Data ora ana gegayutane karo isi geguritan","Data nyengkuyung isi geguritan yen basa Jawa wiwit dilalekake, mula perlu diuri-uri kanthi kerep dienggo","Data nuduhake basa Jawa paling akeh dienggo murid","Geguritan ngajak ninggalake basa Jawa"],a:1,e:"Mung 25% murid kang nganggo basa Jawa, luwih sithik tinimbang basa Indonesia (33/60 = 55%). Iki cocog karo pada kapindho (basa Jawa kerep dilalekake) lan nyengkuyung ajakan pada katelu supaya basa Jawa diuri-uri."},
+{m:M3,t:"Geguritan: nulis geguritan",q:"Urutan langkah nulis geguritan kang trep yaiku …",o:["Nulis larik – nemtokake tema – maca ulang – nemtokake irah-irahan","Nemtokake tema – ngumpulake gagasan/tembung lan irah-irahan – nulis larik nganggo diksi lan purwakanthi kang endah – maca ulang lan mbenerake","Maca ulang – nulis larik – nemtokake tema – ngumpulake gagasan","Nemtokake irah-irahan – maca ulang – nulis larik – nemtokake tema"],a:1,e:"Langkah nulis geguritan: (1) nemtokake tema; (2) ngumpulake gagasan/tembung kang gegayutan lan nemtokake irah-irahan; (3) nulis larik lan pada nganggo diksi, tembung entar, lan purwakanthi kang endah; (4) maca ulang lan mbenerake (nyunting)."},
+{m:M3,t:"Geguritan: maca geguritan",q:"<i>“Kaline saiki nangis / banyune butheg ireng / iwak-iwak padha minggat”</i><br>Ekspresi lan intonasi kang trep nalika maca larik kasebut yaiku …",o:["Ekspresi bungah, intonasi cepet lan munggah","Ekspresi sedhih/prihatin, intonasi alon lan rada mudhun","Ekspresi nesu, swara mbengok","Ekspresi gumun, intonasi datar kanthi ngguyu"],a:1,e:"Larik kasebut nggambarake kahanan kali kang rusak lan sedhih. Mula diwaca kanthi ekspresi sedhih/prihatin, intonasi alon lan rada mudhun, kanthi lafal kang cetha supaya rasa geguritan katon."},
+{m:M3,t:"Geguritan: penilaian lomba (numerasi)",q:"Biji lomba maca geguritan kanthi bobot Lafal 30%, Intonasi 30%, Ekspresi 40%:<div class='tbl'><table><tr><th>Peserta</th><th>Lafal</th><th>Intonasi</th><th>Ekspresi</th></tr><tr><td>Dewi</td><td>80</td><td>90</td><td>85</td></tr><tr><td>Eko</td><td>90</td><td>80</td><td>88</td></tr><tr><td>Fajar</td><td>85</td><td>85</td><td>87</td></tr></table></div>Juara kapisan lan biji akhire yaiku …",o:["Dewi, 85","Eko, 86,2","Fajar, 85,8","Fajar, 86,2"],a:1,e:"Dewi = 0,3×80 + 0,3×90 + 0,4×85 = 24 + 27 + 34 = 85. Eko = 0,3×90 + 0,3×80 + 0,4×88 = 27 + 24 + 35,2 = 86,2. Fajar = 0,3×85 + 0,3×85 + 0,4×87 = 25,5 + 25,5 + 34,8 = 85,8. Juara kapisan: Eko (86,2)."}
+];
+// sebar kunci jawaban ke A/B/C/D secara tetap (pola sama setiap dibuka)
+const TARGET=[0,2,3,1,2,0,1,3,3,1,0,2,1,3,2,0];
+Q.forEach((q,i)=>{const want=TARGET[i%16];const shift=(want-q.a+4)%4;const o=q.o.slice();q.o=o.map((_,k)=>o[(k-shift+4)%4]);q.a=want;});
+const L=["A","B","C","D"], N=Q.length;
+let cur=0, ans=Array(N).fill(null), ragu=Array(N).fill(false), done=Array(N).fill(false);
+const $=id=>document.getElementById(id);
+
+function buildGrid(){
+  $("grid").innerHTML=Q.map((_,i)=>`<button class="cell" data-i="${i}" aria-label="Soal ${i+1}">${i+1}<small></small></button>`).join("");
+  $("grid").querySelectorAll(".cell").forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render();});
+}
+function updGrid(){
+  $("grid").querySelectorAll(".cell").forEach((b,i)=>{
+    b.className="cell"+(done[i]?(ans[i]===Q[i].a?" ok":" no"):ragu[i]?" ragu":ans[i]!==null?" ans":"")+(i===cur?" cur":"");
+    b.querySelector("small").textContent=ans[i]!==null?L[ans[i]]:"";
+  });
+}
+function render(){
+  const q=Q[cur];
+  $("prog").textContent=`Soal ${cur+1} dari ${N}`;
+  $("barFill").style.width=(done.filter(Boolean).length/N*100)+"%";
+  $("qTag").textContent=q.m+" · "+q.t;
+  $("qPassage").innerHTML=q.p?`<div class="passage">${P[q.p]}</div>`:"";
+  $("qStem").innerHTML=`<b>${cur+1}.</b> `+q.q;
+  $("qOpts").innerHTML=q.o.map((t,i)=>{
+    let c="opt";
+    if(done[cur]){ if(i===q.a)c+=" right"; else if(i===ans[cur])c+=" wrong"; }
+    else if(i===ans[cur]) c+=" sel";
+    return `<button class="${c}" data-i="${i}" ${done[cur]?"disabled":""}><span class="L">${L[i]}</span><span>${t}</span></button>`;
+  }).join("");
+  $("qOpts").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ans[cur]=+b.dataset.i;render();});
+  $("chkRagu").checked=ragu[cur]; $("chkRagu").disabled=done[cur];
+  $("raguRow").hidden=done[cur];
+  $("btnCheck").disabled=done[cur]||ans[cur]===null;
+  $("btnCheck").textContent=done[cur]?"Sudah dicek":"Cek Jawaban";
+  if(done[cur]){
+    const ok=ans[cur]===q.a;
+    $("qFb").innerHTML=`<div class="fb ${ok?"ok":"no"}"><h4>${ok?"✓ Jawaban Benar":"✗ Jawaban Salah"}</h4><p>${ok?"":`Jawabanmu <b>${L[ans[cur]]}</b>. Jawaban yang benar <b>${L[q.a]}. ${q.o[q.a]}</b><br>`}<b>Pembahasan:</b> ${q.e}</p></div>`;
+  } else $("qFb").innerHTML="";
+  $("btnPrev").disabled=cur===0;
+  $("btnNext").disabled=cur===N-1;
+  $("confirmBox").innerHTML="";
+  updGrid();
+}
+$("btnStart").onclick=()=>{$("start").hidden=true;$("quiz").hidden=false;buildGrid();render();window.scrollTo(0,0);};
+$("btnList").onclick=()=>{const p=$("listPanel");p.hidden=!p.hidden;$("btnList").setAttribute("aria-expanded",String(!p.hidden));};
+$("chkRagu").onchange=e=>{ragu[cur]=e.target.checked;updGrid();};
+$("btnCheck").onclick=()=>{if(ans[cur]===null)return;done[cur]=true;ragu[cur]=false;render();};
+$("btnPrev").onclick=()=>{if(cur>0){cur--;render();window.scrollTo(0,0);}};
+$("btnNext").onclick=()=>{if(cur<N-1){cur++;render();window.scrollTo(0,0);}};
+$("btnFinish").onclick=()=>{
+  const kosong=ans.filter(a=>a===null).length, rg=ragu.filter((r,i)=>r&&!done[i]).length;
+  let msg="Yakin ingin menyelesaikan kuis? Semua jawaban akan dinilai.";
+  if(kosong||rg) msg=`Masih ada ${kosong?`<b>${kosong} soal belum dijawab</b>`:""}${kosong&&rg?" dan ":""}${rg?`<b>${rg} soal ragu-ragu</b>`:""}. Soal yang tidak dijawab dihitung salah.`;
+  $("confirmBox").innerHTML=`<div class="confirm">${msg}<div class="acts"><button id="cNo">Kembali mengerjakan</button><button id="cYes" class="btn-green">Ya, selesai</button></div></div>`;
+  $("cNo").onclick=()=>{$("confirmBox").innerHTML="";};
+  $("cYes").onclick=finish;
+  $("confirmBox").scrollIntoView({block:"nearest"});
+};
+let evFilter="all";
+function stat(i){return ans[i]===null?"empty":ans[i]===Q[i].a?"ok":"no";}
+function finish(){
+  ans.forEach((a,i)=>{if(a!==null){done[i]=true;ragu[i]=false;}});
+  const benar=Q.filter((q,i)=>stat(i)==="ok").length, salah=Q.filter((q,i)=>stat(i)==="no").length, kosong=N-benar-salah, nilai=Math.round(benar/N*100);
+  $("scoreBox").innerHTML=`<div><b>${nilai}</b><span>Nilai</span></div><div><b style="color:var(--green)">${benar}</b><span>Benar</span></div><div><b style="color:var(--red)">${salah}</b><span>Salah</span></div><div><b style="color:var(--muted)">${kosong}</b><span>Tidak dijawab</span></div>`;
+  const lemah=[];
+  $("recBox").innerHTML=[M1,M2,M3].map(m=>{
+    const idx=Q.map((q,i)=>q.m===m?i:-1).filter(i=>i>=0), b=idx.filter(i=>stat(i)==="ok").length, pct=Math.round(b/idx.length*100);
+    if(pct<75) lemah.push(`${m} (${pct}%)`);
+    return `<div class="row"><span>${m} (soal ${idx[0]+1}–${idx[idx.length-1]+1})</span><b>${b}/${idx.length} · ${pct}%</b><div class="track"><i style="width:${pct}%"></i></div></div>`;
+  }).join("");
+  const subSalah=[...new Set(Q.map((q,i)=>stat(i)!=="ok"?q.t:null).filter(Boolean))];
+  $("saranBox").innerHTML=`<b>Evaluasi:</b> ${nilai>=90?"Luar biasa! Pemahamanmu sangat baik.":nilai>=75?"Bagus, kamu sudah tuntas (KKTP 75). Pertahankan dan perbaiki bagian yang masih salah.":"Kamu belum tuntas (KKTP 75). Pelajari lagi materi di bawah lalu ulangi kuis."}`+
+    (lemah.length?`<br><b>Materi yang perlu dipelajari lagi:</b> ${lemah.join(", ")}.`:"")+
+    (subSalah.length?`<br><b>Sub-materi yang masih salah/terlewat:</b> ${subSalah.join("; ")}.`:"<br>Semua sub-materi sudah dikuasai.");
+  evFilter="all";drawEval();
+  $("quiz").hidden=true;$("result").hidden=false;window.scrollTo(0,0);
+}
+function drawEval(){
+  $("filters").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.f===evFilter));
+  const C={ok:"var(--green)",no:"var(--red)",empty:"var(--muted)"}, S={ok:"✓ Benar",no:"✗ Salah",empty:"– Tidak dijawab"};
+  const html=Q.map((q,i)=>{const s=stat(i); if(evFilter!=="all"&&evFilter!==s) return "";
+    return `<div class="ev" style="--c:${C[s]}"><div class="hd"><span>Soal ${i+1} · ${q.t}</span><span class="st">${S[s]}</span></div>`+
+    (q.p?`<div class="passage ev-ps">${P[q.p]}</div>`:"")+
+    `<div class="qs">${q.q}</div><div class="an"><span>Jawabanmu: <b>${ans[i]===null?"—":L[ans[i]]+". "+q.o[ans[i]]}</b></span><span>Kunci jawaban: <b style="color:var(--green)">${L[q.a]}. ${q.o[q.a]}</b></span></div>`+
+    `<div class="ex"><b>Pembahasan:</b> ${q.e}</div></div>`;}).join("");
+  $("evalList").innerHTML=html||`<p style="color:var(--muted)">Tidak ada soal pada kategori ini.</p>`;
+}
+$("filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{evFilter=b.dataset.f;drawEval();});
+$("btnReview").onclick=()=>{$("result").hidden=true;$("quiz").hidden=false;cur=0;render();};
+$("btnRestart").onclick=()=>{ans.fill(null);ragu.fill(false);done.fill(false);cur=0;$("result").hidden=true;$("listPanel").hidden=true;$("start").hidden=false;window.scrollTo(0,0);};
+</script>
+
+</body></html>
